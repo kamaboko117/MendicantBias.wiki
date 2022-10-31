@@ -1,6 +1,6 @@
 # Double elimination format
 
-The format used for the tournaments is double elimination knockout. Losing one time drops the player to the Loser Bracket, losing in the Loser Bracket drops the player out of the tournament.
+The format used for the tournaments is double elimination knockout. Losing once drops the player to the Loser Bracket, losing in the Loser Bracket drops the player out of the tournament.
 
 ## Winner Bracket
 
