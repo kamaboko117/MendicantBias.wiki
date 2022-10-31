@@ -1,0 +1,34 @@
+# Double elimination format
+
+The format used for the tournaments is double elimination knockout. Losing one time drops the player to the Loser Bracket, losing in the Loser Bracket drops the player out of the tournament.
+
+## Winner Bracket
+
+The logic for the Winner Brackets(WB) is fairly simple. At each round of the winner bracket, the winners from the preceding round face each other : 
+if `x` is the total amount of matches in the current round and `P` is the previous round, each match is decided with this formula
+`for (i = 0; i < x; i++){
+match[i].leftPlayer = P.match[i * 2].winner;
+match[i].rightPlayer = P.match[i * 2 + 1].winner;
+}`
+
+of course this doesn't apply to the first round since there is no previous round to pick the players from. Matches for the first round are instead seeded randomly.
+
+## Loser Bracket
+
+Wikipedia: "each round of the L bracket is conducted in two stages; a minor stage followed by a major stage. Both contain the same number of matches [...] If the minor stage of an L bracket round contains N matches, it will produce N winners. Meanwhile, the N matches in the corresponding round of the W bracket will produce N losers. These 2N competitors will then pair off in the N matches of the corresponding major stage of the L bracket."
+
+### Minor Stage
+The minor Stage logic is the same as the WB logic: winners of the previous Loser Bracket(LB) round face each other with the WB formula.
+
+### Major Stage
+The major stage logic is way more complicated. Here losers from the WB face off against Winners from the previous Minor LB. These losers from the WB are mapped in the loser bracket using a "Link function", for which there is no standard for. Our goal here is to preserve the higher seed advantage while trying to prevent rematches for the longest possible. to achieve this, we alternate 4 different mapping methods for each Major round:
+
+#### Method 1 (for Major 1, 5, 9... etc)
+reverse sort:
+if `PW` is the previous WB round, `PL` is the previous LB round, `x` is the number of matches in `PW` - 1, and `y` is the number of matches in the current round. Mathches follow this formula:
+`for (i = 0; i < y){
+match[i].leftPlayer = PW[x - i].loser
+match[i].rightPlayer = PL[i].winner
+}`
+
+### Method 2 (for major 2, 6, 10... etc)
