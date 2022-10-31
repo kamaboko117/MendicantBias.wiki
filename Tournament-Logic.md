@@ -79,11 +79,11 @@ match[i].rightPlayer = PL[i].winner
 }
 ```
 
-### Exception Rounds
-#### Round 1
+## Exception Rounds
+### Round 1
 first WB round is just seeded randomly
 
-#### First LB Round
+### First LB Round
 Since no player can be eliminated after the first WB round, LB round 1 will only have the loser's from WB1 facing off against each other (using the WB formula, having the losers instead of the winners).
 
 #### GRAND FINALS
