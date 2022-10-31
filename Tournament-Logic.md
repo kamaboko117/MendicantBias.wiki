@@ -9,7 +9,8 @@ if `x` is the total amount of matches in the current round and `P` is the previo
 ```for (i = 0; i < x; i++){
 match[i].leftPlayer = P.match[i * 2].winner;
 match[i].rightPlayer = P.match[i * 2 + 1].winner;
-}```
+}
+```
 
 of course this doesn't apply to the first round since there is no previous round to pick the players from. Matches for the first round are instead seeded randomly.
 
