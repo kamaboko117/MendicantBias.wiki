@@ -35,4 +35,4 @@ match[i].rightPlayer = PL[i].winner
 }
 ```
 
-### Method 2 (for major 2, 6, 10... etc)
+#### Method 2 (for major 2, 6, 10... etc)
