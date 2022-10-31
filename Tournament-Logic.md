@@ -68,3 +68,24 @@ match[i].leftPlayer = PW[i - j].loser
 match[i].rightPlayer = PL[i].winner
 }
 ```
+
+#### Method 4 (for Major 4, 8, 12... etc)
+normal sort:  
+Similar to method 1 but the order is not reversed. if `PW` is the previous WB round, `PL` is the previous LB round, and `y` is the number of matches in the current round. Matches follow this formula:
+```js
+for (i = 0; i < y; i++){
+match[i].leftPlayer = PW[i].loser
+match[i].rightPlayer = PL[i].winner
+}
+```
+
+### Exception Rounds
+#### Round 1
+first WB round is just seeded randomly
+
+#### First LB Round
+Since no player can be eliminated after the first WB round, LB round 1 will only have the loser's from WB1 facing off against each other (using the WB formula, having the losers instead of the winners).
+
+#### GRAND FINALS
+the grand finals right player is the winner of the Loser Bracket's finals
+
