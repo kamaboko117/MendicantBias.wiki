@@ -28,9 +28,11 @@ The major stage logic is way more complicated. Here losers from the WB face off 
 #### Method 1 (for Major 1, 5, 9... etc)
 reverse sort:
 if `PW` is the previous WB round, `PL` is the previous LB round, `x` is the number of matches in `PW` - 1, and `y` is the number of matches in the current round. Mathches follow this formula:
-`for (i = 0; i < y){
+```js
+for (i = 0; i < y){
 match[i].leftPlayer = PW[x - i].loser
 match[i].rightPlayer = PL[i].winner
-}`
+}
+```
 
 ### Method 2 (for major 2, 6, 10... etc)
