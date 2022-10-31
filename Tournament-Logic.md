@@ -4,7 +4,7 @@ The format used for the tournaments is double elimination knockout. Losing one t
 
 ## Winner Bracket
 
-The logic for the Winner Brackets(WB) is fairly simple. At each round of the winner bracket, the winners from the preceding round face each other : 
+The logic for the Winner Brackets(WB) is fairly simple. At each round of the winner bracket, the winners from the preceding round face each other :  
 if `x` is the total amount of matches in the current round and `P` is the previous round, each match is decided with this formula
 ```js
 for (i = 0; i < x; i++){
@@ -26,7 +26,7 @@ The minor Stage logic is the same as the WB logic: winners of the previous Loser
 The major stage logic is way more complicated. Here losers from the WB face off against Winners from the previous Minor LB. These losers from the WB are mapped in the loser bracket using a "Link function", for which there is no standard for. Our goal here is to preserve the higher seed advantage while trying to prevent rematches for the longest possible. to achieve this, we alternate 4 different mapping methods for each Major round:
 
 #### Method 1 (for Major 1, 5, 9... etc)
-reverse sort:
+reverse sort:  
 if `PW` is the previous WB round, `PL` is the previous LB round, `x` is the number of matches in `PW` - 1, and `y` is the number of matches in the current round. Mathches follow this formula:
 ```js
 for (i = 0; i < y){
