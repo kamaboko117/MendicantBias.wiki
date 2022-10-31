@@ -23,7 +23,7 @@ Wikipedia: "each round of the L bracket is conducted in two stages; a minor stag
 The minor Stage logic is the same as the WB logic: winners of the previous Loser Bracket(LB) round face each other with the WB formula.
 
 ### Major Stage
-The major stage logic is way more complicated. Here, losers from the WB face off against Winners from the previous Minor LB. These losers from the WB are mapped in the loser bracket using a "Link function", for which there is no standard for. Our goal here is to preserve the higher seed advantage while trying to prevent rematches for the longest possible. to achieve this, we alternate 4 different mapping methods for each Major round:
+The major stage logic is way more complicated. Here, losers from the WB face off against Winners from the previous Minor LB. These losers from the WB are mapped in the loser bracket using a "Link function", for which there is no standard for. Our goal here is to preserve the higher seed advantage while trying to prevent rematches for the longest amount of rounds possible. to achieve this, we alternate 4 different mapping methods for each Major round:
 
 #### Method 1 (for Major 1, 5, 9... etc)
 reverse sort:  
