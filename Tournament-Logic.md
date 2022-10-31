@@ -35,7 +35,7 @@ match[i].rightPlayer = PL[i].winner
 }
 ```
 
-#### Method 2 (for major 2, 6, 10... etc)
+#### Method 2 (for Major 2, 6, 10... etc)
 reverse split sort:  
 similar to Method 1 but we split the matches in the middle:
 if `PW` is the previous WB round, `PL` is the previous LB round, `x` is the number of matches in `PW`, and `y` is the number of matches in the current round **DIVIDED BY 2**. Matches follow this formula:
