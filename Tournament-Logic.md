@@ -27,12 +27,28 @@ The major stage logic is way more complicated. Here losers from the WB face off 
 
 #### Method 1 (for Major 1, 5, 9... etc)
 reverse sort:  
-if `PW` is the previous WB round, `PL` is the previous LB round, `x` is the number of matches in `PW` - 1, and `y` is the number of matches in the current round. Mathches follow this formula:
+if `PW` is the previous WB round, `PL` is the previous LB round, `x` is the number of matches in `PW` - 1, and `y` is the number of matches in the current round. Matches follow this formula:
 ```js
-for (i = 0; i < y){
+for (i = 0; i < y; i++){
 match[i].leftPlayer = PW[x - i].loser
 match[i].rightPlayer = PL[i].winner
 }
 ```
 
 #### Method 2 (for major 2, 6, 10... etc)
+reverse split sort:  
+similar to Method 1 but we split the matches in the middle:
+if `PW` is the previous WB round, `PL` is the previous LB round, `x` is the number of matches in `PW`, and `y` is the number of matches in the current round **DIVIDED BY 2**. Matches follow this formula:
+```js
+let j = x / 2 - 1
+let i = 0;
+for (; i < y / 2; i++){
+match[i].leftPlayer = PW[j - i].loser
+match[i].rightPlayer = PL[i].winner
+}
+j = x - 1 + i;
+for (; i < y; i++){
+match[i].leftPlayer = PW[j - i].loser
+match[i].rightPlayer = PL[i].winner
+}
+```
