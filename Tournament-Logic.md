@@ -87,5 +87,12 @@ first WB round is just seeded randomly
 Since no player can be eliminated after the first WB round, LB round 1 will only have the loser's from WB1 facing off against each other (using the WB formula, having the losers instead of the winners).
 
 ### GRAND FINALS
-the grand finals right player is the winner of the Loser Bracket's finals
+The grand finals right player is the winner of the Loser Bracket's finals
 
+# Conducting the tournament
+the first round is of course the first winner bracket round, followed by the first loser bracket round. After that the order is `Next WinnerBracket Round` -> `Next Major LoserBracket Round` -> `Next Minor LoserBracket` until the Loser bracket finals are reached, then the Grand finals are played.
+
+This Method is compatible with Challonge's system and should give you the same matches, as long as you set the BYES as actual players in Challonge.
+
+# Generating the tournament
+We need the number of players to be a power of 2. If our current number of players does not meet this criteria, we fill the remaining places until the next power of 2 by `BYES`. `BYES` occupy the lowest seeds so that they are out faster. `BYES` cannot win matches, unless they face off against another `BYE`.
