@@ -55,7 +55,7 @@ match[i].rightPlayer = PL[i].winner
 
 #### Method 3 (for Major 3, 7, 11... etc)
 normal split sort:  
-Similar to method 2, but the order is not reversed. if `PW` is the previous WB round, `PL` is the previous LB round, `x` is the number of matches in `PW`, and `y` is the number of matches in the current round **DIVIDED BY 2**. Matches follow this formula:
+Similar to method 2, but the order is not reversed. if `PW` is the previous WB round, `PL` is the previous LB round, `x` is the number of matches in `PW`, and `y` is the number of matches in the current round. Matches follow this formula:
 ```js
 let j = x / 2
 let i = 0;
